@@ -1,0 +1,1681 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ IVE TO DO LIST ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  color: #784B5B;
+  background: #FCE4EC;
+  overflow-x: hidden;
+}
+
+/* ピンクのキラキラ背景 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 25%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 25% 78%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+    linear-gradient(135deg, #ffd8e8 0%, #fff0f6 42%, #f8c5dc 100%);
+}
+
+/* ピンクの薄いフィルター */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: rgba(255, 231, 241, 0.18);
+  pointer-events: none;
+}
+
+/* 大きなリボン */
+.ribbon {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 5px #D982A766);
+}
+
+.ribbon-one {
+  top: -20px;
+  left: -25px;
+  font-size: 125px;
+  transform: rotate(-20deg);
+}
+
+.ribbon-two {
+  top: 30px;
+  right: -25px;
+  font-size: 115px;
+  transform: rotate(20deg);
+}
+
+.ribbon-three {
+  bottom: -20px;
+  left: -25px;
+  font-size: 130px;
+  transform: rotate(15deg);
+}
+
+.ribbon-four {
+  bottom: -15px;
+  right: -25px;
+  font-size: 120px;
+  transform: rotate(-15deg);
+}
+
+.ribbon-five {
+  top: 45%;
+  left: -10px;
+  font-size: 75px;
+}
+
+.ribbon-six {
+  top: 60%;
+  right: -10px;
+  font-size: 75px;
+}
+
+/* ToDoのカード */
+.container {
+  position: relative;
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 25px;
+  background: rgba(255, 249, 252, 0.94);
+  border: 4px solid #F3B2CB;
+  border-radius: 30px;
+  box-shadow: 0 8px 25px #C66D9655;
+  backdrop-filter: blur(5px);
+}
+
+.top-ribbon {
+  text-align: center;
+  font-size: 85px;
+  line-height: 1;
+  margin-top: -65px;
+  filter: drop-shadow(0 5px 5px #D982A766);
+}
+
+h1 {
+  text-align: center;
+  color: #E879A2;
+  font-size: 25px;
+  margin: 12px 0 5px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+/* 入力欄 */
+.input-area {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"] {
+  min-width: 0;
+  flex: 1;
+  padding: 13px;
+  border: 2px solid #F3B5C9;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+input[type="text"]:focus {
+  border-color: #E8799B;
+}
+
+/* ボタン */
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 11px 15px;
+  background: #E8799B;
+  color: white;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 音声入力 */
+.voice-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.voice-button {
+  background: #F3B5C9;
+  color: #784B5B;
+}
+
+#voice-status {
+  font-size: 12px;
+}
+
+/* ToDoリスト */
+#todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #FCE8EF;
+  border: 1px solid #F8C6D6;
+  border-radius: 15px;
+  font-size: 14px;
+}
+
+.todo-item.completed {
+  background: #F8F0F3;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #B9A3AC;
+}
+
+.todo-number {
+  font-weight: bold;
+  color: #E8799B;
+  min-width: 20px;
+}
+
+.todo-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.todo-item input[type="checkbox"] {
+  accent-color: #E8799B;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* 並べ替えボタン */
+.move-button {
+  padding: 6px 9px;
+  background: #F3B5C9;
+  color: #784B5B;
+}
+
+/* 削除ボタン */
+.delete-button {
+  padding: 6px 9px;
+  background: #D99AAE;
+}
+
+/* 個数表示 */
+#count {
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#empty-message {
+  text-align: center;
+  font-size: 14px;
+  color: #C58A9E;
+  padding: 15px 0;
+}
+
+.bottom-ribbon {
+  text-align: center;
+  font-size: 42px;
+  margin-top: 20px;
+}
+
+/* CLEAR演出 */
+#celebration {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(255, 228, 239, 0.96);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#celebration.show {
+  display: flex;
+}
+
+.celebration-content {
+  text-align: center;
+  animation: ribbonPop 0.6s ease;
+}
+
+.big-ribbon {
+  font-size: 120px;
+  animation: ribbonBurst 1s infinite alternate;
+}
+
+.clear-text {
+  font-size: 43px;
+  color: #E8799B;
+  font-weight: 800;
+}
+
+.clear-message {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+@keyframes ribbonPop {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ribbonBurst {
+  from { transform: rotate(-10deg) scale(0.9); }
+  to { transform: rotate(10deg) scale(1.1); }
+}
+
+/* ミニゲーム画面 */
+#game-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background:
+    radial-gradient(circle at 20% 20%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 70%, #fff 0 2px, transparent 3px),
+    linear-gradient(135deg, #ffe0ed, #fff4f8 55%, #f7c4db);
+  overflow-y: auto;
+  padding: 20px;
+}
+
+#game-screen.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-box {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 249, 252, 0.97);
+  border: 3px solid #F8C6D6;
+  border-radius: 25px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 8px 20px #D98CA955;
+}
+
+.game-box h2 {
+  color: #E8799B;
+  font-size: 23px;
+  margin-top: 5px;
+}
+
+.game-description {
+  font-size: 13px;
+}
+
+.game-area {
+  min-height: 170px;
+  margin: 18px 0;
+  padding: 15px;
+  background: #FCE8EF;
+  border-radius: 18px;
+}
+
+.game-result {
+  color: #E8799B;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.game-button {
+  margin: 5px;
+}
+
+.game-secondary {
+  background: #F3B5C9;
+  color: #784B5B;
+}
+
+/* ミニゲームのパーツ */
+.heart-target,
+.star-target {
+  font-size: 38px;
+  border: none;
+  background: transparent;
+  padding: 8px;
+}
+
+.ribbon-choice {
+  font-size: 36px;
+  background: #FFF9FB;
+  color: #784B5B;
+  width: 65px;
+  height: 65px;
+  margin: 5px;
+  padding: 5px;
+  border: 2px solid #F8C6D6;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.memory-card {
+  height: 70px;
+  font-size: 26px;
+  padding: 5px;
+  background: #F3B5C9;
+  color: white;
+}
+
+.memory-card.opened {
+  background: white;
+  color: #784B5B;
+}
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 260px;
+  margin: auto;
+}
+
+.puzzle-tile {
+  height: 65px;
+  font-size: 22px;
+  background: #E8799B;
+}
+
+.puzzle-tile.empty {
+  background: #FCE8EF;
+  color: #FCE8EF;
+}
+
+/* IVEをイメージしたオリジナル・ステージデザイン */
+.ive-header {
+  position: relative;
+  max-width: 650px;
+  margin: 12px auto 20px;
+  padding: 12px 14px 8px;
+  text-align: center;
+}
+
+.ive-logo {
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(62px, 13vw, 104px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 7px;
+  line-height: .95;
+  -webkit-text-stroke: 2px #e879a2;
+  text-shadow: 3px 4px 0 #d95f91, 0 0 18px #fff;
+}
+
+.ive-tagline {
+  margin: 8px 0 13px;
+  color: #b84f7b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.member-row {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.member {
+  width: 58px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 25px 25px 19px 19px;
+  background: linear-gradient(160deg, #fff 0%, #ffe6f0 100%);
+  box-shadow: 0 5px 12px #c85d8b44, inset 0 0 0 2px #f8c4d8;
+  transform: translateY(0);
+  animation: memberFloat 2.8s ease-in-out infinite;
+}
+
+.member:nth-child(2) { animation-delay: .2s; }
+.member:nth-child(3) { animation-delay: .4s; }
+.member:nth-child(4) { animation-delay: .6s; }
+.member:nth-child(5) { animation-delay: .8s; }
+.member:nth-child(6) { animation-delay: 1s; }
+
+.member-face {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.member-label {
+  color: #c45b83;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+@keyframes memberFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.stage-sparkle {
+  position: absolute;
+  color: #fff;
+  text-shadow: 0 0 8px #e879a2;
+  pointer-events: none;
+}
+
+.stage-sparkle.left {
+  left: 3%;
+  top: 28%;
+  font-size: 25px;
+}
+
+.stage-sparkle.right {
+  right: 3%;
+  top: 18%;
+  font-size: 30px;
+}
+
+/* ステージ風のカード */
+.container {
+  max-width: 510px;
+  border: 3px solid #fff;
+  outline: 2px solid #f0a8c4;
+  box-shadow: 0 10px 30px #b84f7b33, 0 0 0 8px #ffffff55;
+}
+
+.top-ribbon {
+  color: #e879a2;
+}
+
+h1 {
+  letter-spacing: 1px;
+  text-shadow: 1px 2px 0 #ffe0ec;
+}
+
+.todo-item {
+  box-shadow: 0 3px 8px #d98ca922;
+}
+
+.bottom-ribbon {
+  color: #d96f99;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 500px) {
+  .ive-header {
+    margin-top: 4px;
+  }
+
+  .member {
+    width: 48px;
+    height: 62px;
+  }
+
+  .member-face {
+    font-size: 24px;
+  }
+
+  .ive-tagline {
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
+  .ribbon {
+    font-size: 75px;
+  }
+
+  .todo-item {
+    gap: 5px;
+  }
+
+  .move-button,
+  .delete-button {
+    padding: 6px;
+  }
+}
+
+/* 動きを少なくする設定 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 背景のリボン -->
+<div class="ribbon ribbon-one">🎀</div>
+<div class="ribbon ribbon-two">🎀</div>
+<div class="ribbon ribbon-three">🎀</div>
+<div class="ribbon ribbon-four">🎀</div>
+<div class="ribbon ribbon-five">♡</div>
+<div class="ribbon ribbon-six">୨୧</div>
+
+<!-- IVE風ステージの見出し -->
+<div class="ive-header" aria-label="IVEをイメージしたオリジナルステージ">
+  <span class="stage-sparkle left">✧</span>
+  <span class="stage-sparkle right">✦</span>
+
+  <p class="ive-logo">IVE</p>
+  <p class="ive-tagline">♡ PINK DREAM STAGE ♡</p>
+
+  <div class="member-row" aria-label="オリジナルのアイドル風キャラクター6人">
+    <div class="member">
+      <span class="member-face">👑</span>
+      <span class="member-label">DREAM</span>
+    </div>
+
+    <div class="member">
+      <span class="member-face">🎀</span>
+      <span class="member-label">RIBBON</span>
+    </div>
+
+    <div class="member">
+      <span class="member-face">🦢</span>
+      <span class="member-label">SWAN</span>
+    </div>
+
+    <div class="member">
+      <span class="member-face">🌙</span>
+      <span class="member-label">MOON</span>
+    </div>
+
+    <div class="member">
+      <span class="member-face">💎</span>
+      <span class="member-label">JEWEL</span>
+    </div>
+
+    <div class="member">
+      <span class="member-face">⭐</span>
+      <span class="member-label">STAR</span>
+    </div>
+  </div>
+</div>
+
+<!-- ToDo本体 -->
+<div class="container">
+
+  <div class="top-ribbon">🎀</div>
+
+  <h1>♡ IVE TO DO LIST ♡</h1>
+  <p class="subtitle">今日やることを整理しよう ♡</p>
+
+  <!-- 入力欄 -->
+  <div class="input-area">
+    <input
+      type="text"
+      id="todo-input"
+      placeholder="やることを入力してね ♡"
+    >
+    <button id="add-button">追加</button>
+  </div>
+
+  <!-- 音声入力 -->
+  <div class="voice-area">
+    <button class="voice-button" id="voice-button">
+      🎤 音声入力
+    </button>
+
+    <span id="voice-status">声でも入力できるよ ♡</span>
+  </div>
+
+  <!-- ToDoリスト -->
+  <ul id="todo-list"></ul>
+
+  <p id="empty-message">まだ予定はありません ♡</p>
+  <p id="count"></p>
+
+  <div class="bottom-ribbon">୨୧ 🎀 ୨୧</div>
+
+  <p style="text-align:center;font-size:12px;color:#D77F9D;">
+    LOVE DIVE ♡ IVE
+  </p>
+
+</div>
+
+<!-- CLEAR演出 -->
+<div id="celebration">
+  <div class="celebration-content">
+
+    <div class="big-ribbon">🎀</div>
+
+    <div class="clear-text">CLEAR!!</div>
+
+    <p class="clear-message">よくできました ♡</p>
+
+    <div style="font-size:35px;">💗 ✨ 💗</div>
+
+  </div>
+</div>
+
+<!-- ミニゲーム画面 -->
+<div id="game-screen">
+  <div class="game-box">
+
+    <div style="font-size:50px;">🎀</div>
+
+    <h2 id="game-title">ミニゲーム</h2>
+
+    <p class="game-description" id="game-description"></p>
+
+    <div class="game-area" id="game-area"></div>
+
+    <p id="game-status"></p>
+
+    <button
+      id="game-restart"
+      class="game-button game-secondary"
+      style="display:none;"
+    >
+      もう一度遊ぶ
+    </button>
+
+    <button
+      id="game-return"
+      class="game-button"
+      style="display:none;"
+    >
+      ToDoに戻る ♡
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+// =====================================
+// ① HTMLの要素を取得
+// =====================================
+
+const input = document.getElementById("todo-input");
+const addButton = document.getElementById("add-button");
+const voiceButton = document.getElementById("voice-button");
+const voiceStatus = document.getElementById("voice-status");
+
+const todoList = document.getElementById("todo-list");
+const emptyMessage = document.getElementById("empty-message");
+const count = document.getElementById("count");
+
+const celebration = document.getElementById("celebration");
+
+const gameScreen = document.getElementById("game-screen");
+const gameTitle = document.getElementById("game-title");
+const gameDescription = document.getElementById("game-description");
+const gameArea = document.getElementById("game-area");
+const gameStatus = document.getElementById("game-status");
+
+const gameRestart = document.getElementById("game-restart");
+const gameReturn = document.getElementById("game-return");
+
+
+// =====================================
+// ② ToDoのデータを保存
+// =====================================
+
+let todos = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem("pinkTodos"));
+
+  if (Array.isArray(saved)) {
+    todos = saved.filter(todo =>
+      todo &&
+      typeof todo.text === "string" &&
+      typeof todo.completed === "boolean"
+    );
+  }
+
+} catch (error) {
+  todos = [];
+}
+
+// ToDoを保存する関数
+function saveTodos() {
+  try {
+    localStorage.setItem("pinkTodos", JSON.stringify(todos));
+
+  } catch (error) {
+    console.warn("保存できませんでした。", error);
+  }
+}
+
+
+// =====================================
+// ③ CLEAR演出
+// =====================================
+
+let celebrationTimer;
+
+function showCelebration() {
+
+  clearTimeout(celebrationTimer);
+
+  celebration.classList.add("show");
+
+  celebrationTimer = setTimeout(() => {
+
+    celebration.classList.remove("show");
+
+    startRandomGame();
+
+  }, 1600);
+}
+
+
+// =====================================
+// ④ ToDoを画面に表示
+// =====================================
+
+function displayTodos() {
+
+  // リストをいったん空にする
+  todoList.innerHTML = "";
+
+  // ToDoを1つずつ表示する
+  todos.forEach((todo, index) => {
+
+    const li = document.createElement("li");
+
+    li.className = "todo-item";
+
+    // 完了している場合
+    if (todo.completed) {
+      li.classList.add("completed");
+    }
+
+    // 番号
+    const number = document.createElement("span");
+
+    number.className = "todo-number";
+
+    number.textContent = (index + 1) + ".";
+
+    // チェックボックス
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+
+    checkbox.checked = todo.completed;
+
+    checkbox.setAttribute("aria-label", todo.text + "を完了");
+
+    checkbox.addEventListener("change", () => {
+
+      if (todo.completed) return;
+
+      todo.completed = true;
+
+      saveTodos();
+
+      displayTodos();
+
+      showCelebration();
+
+    });
+
+    // ToDoの文章
+    const text = document.createElement("span");
+
+    text.className = "todo-text";
+
+    text.textContent = todo.text;
+
+    // 上に移動するボタン
+    const up = document.createElement("button");
+
+    up.className = "move-button";
+
+    up.textContent = "↑";
+
+    up.disabled = index === 0;
+
+    up.addEventListener("click", () => {
+
+      if (index === 0) return;
+
+      [todos[index - 1], todos[index]] =
+        [todos[index], todos[index - 1]];
+
+      saveTodos();
+
+      displayTodos();
+
+    });
+
+    // 下に移動するボタン
+    const down = document.createElement("button");
+
+    down.className = "move-button";
+
+    down.textContent = "↓";
+
+    down.disabled = index === todos.length - 1;
+
+    down.addEventListener("click", () => {
+
+      if (index === todos.length - 1) return;
+
+      [todos[index + 1], todos[index]] =
+        [todos[index], todos[index + 1]];
+
+      saveTodos();
+
+      displayTodos();
+
+    });
+
+    // 削除ボタン
+    const del = document.createElement("button");
+
+    del.className = "delete-button";
+
+    del.textContent = "×";
+
+    del.addEventListener("click", () => {
+
+      todos.splice(index, 1);
+
+      saveTodos();
+
+      displayTodos();
+
+    });
+
+    // 画面に追加
+    li.append(number, checkbox, text, up, down, del);
+
+    todoList.appendChild(li);
+
+  });
+
+  // 残りの個数
+  const remaining =
+    todos.filter(todo => !todo.completed).length;
+
+  // ToDoが0個のときの表示
+  emptyMessage.style.display =
+    todos.length === 0 ? "block" : "none";
+
+  // 個数の表示
+  count.textContent = todos.length === 0
+    ? ""
+    : `残り ${remaining} 個 / 全 ${todos.length} 個 ♡`;
+
+}
+
+
+// =====================================
+// ⑤ ToDoを追加
+// =====================================
+
+function addTodo() {
+
+  const text = input.value.trim();
+
+  // 空欄なら追加しない
+  if (text === "") return;
+
+  todos.push({
+    text: text,
+    completed: false
+  });
+
+  saveTodos();
+
+  input.value = "";
+
+  input.focus();
+
+  displayTodos();
+
+}
+
+// 追加ボタンを押したとき
+addButton.addEventListener("click", addTodo);
+
+// Enterキーでも追加できる
+input.addEventListener("keydown", event => {
+
+  if (event.key === "Enter") {
+    addTodo();
+  }
+
+});
+
+
+// =====================================
+// ⑥ 音声入力
+// =====================================
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "ja-JP";
+
+  recognition.continuous = false;
+
+  recognition.interimResults = false;
+
+  // 音声入力ボタン
+  voiceButton.addEventListener("click", () => {
+
+    voiceStatus.textContent = "聞き取り中だよ ♡";
+
+    voiceButton.disabled = true;
+
+    try {
+
+      recognition.start();
+
+    } catch (error) {
+
+      voiceStatus.textContent = "もう一度押してね";
+
+      voiceButton.disabled = false;
+
+    }
+
+  });
+
+  // 音声を認識したとき
+  recognition.onresult = event => {
+
+    const spokenText = event.results[0][0].transcript;
+
+    input.value = (input.value + " " + spokenText).trim();
+
+    voiceStatus.textContent = "入力できたよ ♡";
+
+    input.focus();
+
+  };
+
+  // エラーが起きたとき
+  recognition.onerror = () => {
+
+    voiceStatus.textContent = "音声を認識できなかったよ";
+
+  };
+
+  // 音声入力が終わったとき
+  recognition.onend = () => {
+
+    voiceButton.disabled = false;
+
+  };
+
+} else {
+
+  voiceButton.disabled = true;
+
+  voiceStatus.textContent =
+    "このブラウザは音声入力に対応していません";
+
+}
+
+
+// =====================================
+// ⑦ ランダムゲームの準備
+// =====================================
+
+const games = [
+
+  {
+    name: "💗 ハートキャッチ",
+    description: "10秒間でハートを5個集めよう！",
+    start: heartGame
+  },
+
+  {
+    name: "🎀 リボン探し",
+    description: "隠れているリボンを見つけてね！",
+    start: ribbonGame
+  },
+
+  {
+    name: "🃏 絵合わせゲーム",
+    description: "同じ絵柄のカードを全部そろえよう！",
+    start: memoryGame
+  },
+
+  {
+    name: "🧩 数字パズル",
+    description: "数字を1から8まで順番に並べよう！",
+    start: puzzleGame
+  },
+
+  {
+    name: "⭐ 星をタップ",
+    description: "15秒間で星を8個集めよう！",
+    start: starGame
+  }
+
+];
+
+let previousGame = -1;
+
+let gameTimer = null;
+
+let gameFinished = false;
+
+let gameCleanup = null;
+
+
+// ランダムでゲームを選ぶ
+function startRandomGame() {
+
+  clearInterval(gameTimer);
+
+  let selected;
+
+  // 直前と同じゲームにならないようにする
+  do {
+
+    selected = Math.floor(Math.random() * games.length);
+
+  } while (selected === previousGame);
+
+  previousGame = selected;
+
+  gameFinished = false;
+
+  gameScreen.classList.add("show");
+
+  gameTitle.textContent = games[selected].name;
+
+  gameDescription.textContent = games[selected].description;
+
+  gameArea.innerHTML = "";
+
+  gameStatus.textContent = "";
+
+  gameRestart.style.display = "none";
+
+  gameReturn.style.display = "none";
+
+  // 選ばれたゲームを開始
+  games[selected].start();
+
+}
+
+
+// =====================================
+// ⑧ ゲーム共通の終了処理
+// =====================================
+
+function finishGame(message) {
+
+  if (gameFinished) return;
+
+  gameFinished = true;
+
+  clearInterval(gameTimer);
+
+  if (gameCleanup) {
+
+    gameCleanup();
+
+    gameCleanup = null;
+
+  }
+
+  gameStatus.textContent = message;
+
+  gameRestart.style.display = "inline-block";
+
+  gameReturn.style.display = "inline-block";
+
+}
+
+
+// もう一度遊ぶ
+function resetCurrentGame() {
+
+  const current = games.findIndex(
+    game => game.name === gameTitle.textContent
+  );
+
+  clearInterval(gameTimer);
+
+  if (gameCleanup) {
+
+    gameCleanup();
+
+    gameCleanup = null;
+
+  }
+
+  if (current >= 0) {
+
+    gameFinished = false;
+
+    gameArea.innerHTML = "";
+
+    gameStatus.textContent = "";
+
+    gameRestart.style.display = "none";
+
+    gameReturn.style.display = "none";
+
+    games[current].start();
+
+  }
+
+}
+
+gameRestart.addEventListener("click", resetCurrentGame);
+
+
+// ToDoに戻る
+gameReturn.addEventListener("click", () => {
+
+  clearInterval(gameTimer);
+
+  if (gameCleanup) {
+
+    gameCleanup();
+
+    gameCleanup = null;
+
+  }
+
+  gameScreen.classList.remove("show");
+
+});
+
+
+// =====================================
+// ⑨ ハートキャッチ
+// =====================================
+
+function heartGame() {
+
+  let score = 0;
+
+  let time = 10;
+
+  gameArea.innerHTML = `
+    <p>残り時間：<strong id="heart-time">10</strong>秒</p>
+    <p>ハートを5個集めよう！</p>
+    <p>スコア：<strong id="heart-score">0</strong></p>
+    <button class="heart-target" id="heart-target">💗</button>
+  `;
+
+  const target = document.getElementById("heart-target");
+
+  const scoreText = document.getElementById("heart-score");
+
+  const timeText = document.getElementById("heart-time");
+
+  target.addEventListener("click", () => {
+
+    if (gameFinished) return;
+
+    score++;
+
+    scoreText.textContent = score;
+
+    const hearts = ["💗", "💕", "💖", "💝"];
+
+    target.textContent =
+      hearts[Math.floor(Math.random() * hearts.length)];
+
+    if (score >= 5) {
+
+      finishGame("🎉 クリア！ハートを5個集めたよ！");
+
+    }
+
+  });
+
+  // タイマー
+  gameTimer = setInterval(() => {
+
+    time--;
+
+    timeText.textContent = time;
+
+    if (time <= 0) {
+
+      finishGame(
+        score >= 5
+          ? "🎉 クリア！"
+          : `惜しい！ ${score}個集めたよ ♡`
+      );
+
+    }
+
+  }, 1000);
+
+}
+
+
+// =====================================
+// ⑩ リボン探し
+// =====================================
+
+function ribbonGame() {
+
+  const items = [
+    "♡", "⭐", "🌸", "💗", "✨",
+    "🎀", "🌷", "💎", "♡"
+  ];
+
+  // 順番をランダムにする
+  for (let i = items.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [items[i], items[j]] = [items[j], items[i]];
+
+  }
+
+  gameArea.innerHTML = "<p>🎀 はどこにあるかな？</p>";
+
+  items.forEach(item => {
+
+    const button = document.createElement("button");
+
+    button.className = "ribbon-choice";
+
+    button.textContent = "?";
+
+    button.addEventListener("click", () => {
+
+      if (gameFinished) return;
+
+      button.textContent = item;
+
+      if (item === "🎀") {
+
+        button.style.background = "#F8C6D6";
+
+        finishGame("🎉 正解！リボンを見つけたよ！");
+
+      } else {
+
+        button.disabled = true;
+
+        button.style.opacity = "0.5";
+
+        const remaining =
+          [...gameArea.querySelectorAll("button")]
+            .filter(b => !b.disabled);
+
+        if (remaining.length === 0) {
+
+          finishGame("惜しい！また挑戦してね ♡");
+
+        }
+
+      }
+
+    });
+
+    gameArea.appendChild(button);
+
+  });
+
+}
+
+
+// =====================================
+// ⑪ 絵合わせゲーム
+// =====================================
+
+function memoryGame() {
+
+  const pictures = ["🎀", "💗", "⭐"];
+
+  const cards = [...pictures, ...pictures];
+
+  // カードをシャッフルする
+  for (let i = cards.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+
+  }
+
+  gameArea.innerHTML = '<div class="memory-grid"></div>';
+
+  const grid = gameArea.querySelector(".memory-grid");
+
+  let first = null;
+
+  let lock = false;
+
+  let matched = 0;
+
+  cards.forEach(picture => {
+
+    const button = document.createElement("button");
+
+    button.className = "memory-card";
+
+    button.textContent = "?";
+
+    button.addEventListener("click", () => {
+
+      if (
+        lock ||
+        gameFinished ||
+        button.classList.contains("opened")
+      ) return;
+
+      button.textContent = picture;
+
+      button.classList.add("opened");
+
+      // 1枚目を選んだとき
+      if (first === null) {
+
+        first = { button, picture };
+
+        return;
+
+      }
+
+      // 2枚目と同じ絵柄だったとき
+      if (first.picture === picture) {
+
+        matched++;
+
+        first = null;
+
+        if (matched === 3) {
+
+          finishGame("🎉 全部そろったよ！すごい！");
+
+        }
+
+      } else {
+
+        // 違う絵柄だったとき
+        const previous = first.button;
+
+        first = null;
+
+        lock = true;
+
+        setTimeout(() => {
+
+          if (!gameFinished) {
+
+            previous.textContent = "?";
+
+            button.textContent = "?";
+
+            previous.classList.remove("opened");
+
+            button.classList.remove("opened");
+
+          }
+
+          lock = false;
+
+        }, 700);
+
+      }
+
+    });
+
+    grid.appendChild(button);
+
+  });
+
+}
+
+
+// =====================================
+// ⑫ 数字パズル
+// =====================================
+
+function puzzleGame() {
+
+  let numbers = [1, 2, 3, 4, 5, 6, 7, 0, 8];
+
+  let moves = 0;
+
+  // パズルをシャッフルする
+  for (let i = 0; i < 80; i++) {
+
+    const empty = numbers.indexOf(0);
+
+    const neighbors = [
+      empty - 3,
+      empty + 3,
+      ...(empty % 3 !== 0 ? [empty - 1] : []),
+      ...(empty % 3 !== 2 ? [empty + 1] : [])
+    ].filter(n => n >= 0 && n < 9);
+
+    const next =
+      neighbors[Math.floor(Math.random() * neighbors.length)];
+
+    [numbers[empty], numbers[next]] =
+      [numbers[next], numbers[empty]];
+
+  }
+
+  gameArea.innerHTML = '<div class="puzzle-grid"></div>';
+
+  const grid = gameArea.querySelector(".puzzle-grid");
+
+  function drawPuzzle() {
+
+    grid.innerHTML = "";
+
+    numbers.forEach((number, index) => {
+
+      const button = document.createElement("button");
+
+      button.className = "puzzle-tile";
+
+      button.textContent = number === 0 ? "" : number;
+
+      if (number === 0) {
+
+        button.classList.add("empty");
+
+      }
+
+      button.addEventListener("click", () => {
+
+        if (gameFinished || number === 0) return;
+
+        const empty = numbers.indexOf(0);
+
+        const neighbors = [
+          empty - 3,
+          empty + 3,
+          ...(empty % 3 !== 0 ? [empty - 1] : []),
+          ...(empty % 3 !== 2 ? [empty + 1] : [])
+        ];
+
+        if (!neighbors.includes(index)) return;
+
+        [numbers[index], numbers[empty]] =
+          [numbers[empty], numbers[index]];
+
+        moves++;
+
+        drawPuzzle();
+
+        if (numbers.join(",") === "1,2,3,4,5,6,7,8,0") {
+
+          finishGame(`🎉 クリア！${moves}回で完成したよ！`);
+
+        }
+
+      });
+
+      grid.appendChild(button);
+
+    });
+
+  }
+
+  drawPuzzle();
+
+}
+
+
+// =====================================
+// ⑬ 星をタップ
+// =====================================
+
+function starGame() {
+
+  let score = 0;
+
+  let time = 15;
+
+  gameArea.innerHTML = `
+    <p>残り時間：<strong id="star-time">15</strong>秒</p>
+    <p>星を8個集めよう！</p>
+    <p>スコア：<strong id="star-score">0</strong></p>
+    <button class="star-target" id="star-target">⭐</button>
+  `;
+
+  const target = document.getElementById("star-target");
+
+  const scoreText = document.getElementById("star-score");
+
+  const timeText = document.getElementById("star-time");
+
+  target.addEventListener("click", () => {
+
+    if (gameFinished) return;
+
+    score++;
+
+    scoreText.textContent = score;
+
+    const stars = ["⭐", "🌟", "✨", "💫"];
+
+    target.textContent =
+      stars[Math.floor(Math.random() * stars.length)];
+
+    if (score >= 8) {
+
+      finishGame("🎉 クリア！星を8個集めたよ！");
+
+    }
+
+  });
+
+  // タイマー
+  gameTimer = setInterval(() => {
+
+    time--;
+
+    timeText.textContent = time;
+
+    if (time <= 0) {
+
+      finishGame(
+        score >= 8
+          ? "🎉 クリア！"
+          : `惜しい！ ${score}個集めたよ ♡`
+      );
+
+    }
+
+  }, 1000);
+
+}
+
+
+// =====================================
+// ⑭ 最初の画面を表示
+// =====================================
+
+displayTodos();
+
+</script>
+
+</body>
+</html>
